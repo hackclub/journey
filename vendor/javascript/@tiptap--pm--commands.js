@@ -1,4 +1,3 @@
-// @tiptap/pm/commands@2.12.0 downloaded from https://ga.jspm.io/npm:@tiptap/pm@2.12.0/commands/dist/index.js
+// @tiptap/pm/commands@2.27.3 downloaded from https://ga.jspm.io/npm:@tiptap/pm@2.27.3/commands/dist/index.js
 
 export*from"prosemirror-commands";
-

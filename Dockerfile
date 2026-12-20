@@ -142,7 +142,7 @@ COPY --from=build --chown=65532:65532 /rails /rails
 
 USER 65532:65532
 
-ENTRYPOINT ["ruby", "/rails/bin/docker-entrypoint"]
+ENTRYPOINT ["ruby", "/rails/bin/docker-entrypoint.rb"]
 
 EXPOSE 8080
 CMD ["./bin/thrust", "./bin/rails", "server"]
