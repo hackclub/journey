@@ -6,7 +6,6 @@ class UpdatesController < ApplicationController
     before_action :check_if_shipped, only: [ :create, :destroy, :update ]
     skip_before_action :authenticate_user!, only: [ :api_create ]
     before_action :authenticate_api_key, only: [ :api_create ]
-    skip_before_action :verify_authenticity_token, only: [ :api_create ]
     def index
         @page = [ params[:page].to_i, 1 ].max
         @per_page = 10
@@ -101,6 +100,11 @@ class UpdatesController < ApplicationController
         else
             render json: { error: "Failed to create update", details: update.errors.full_messages }, status: :unprocessable_entity
         end
+    end
+
+    # api clients send Authorization, which a cross-site form post cannot set
+    def verified_request?
+        (action_name == "api_create" && request.authorization.present?) || super
     end
 
     private

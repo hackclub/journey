@@ -94,6 +94,6 @@ gem "ferrum_pdf", "~> 3.2"
 gem "streamio-ffmpeg", "~> 3.0"
 
 gem "image_processing", "~> 2.3"
-gem "ruby-vips"
+gem "ruby-vips", require: false
 
 gem "aws-sdk-s3", require: false
