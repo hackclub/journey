@@ -1,16 +1,16 @@
-#!/bin/bash -e
+#!/usr/bin/env ruby
+# frozen_string_literal: true
 
-# Enable jemalloc for reduced memory usage and latency.
-if [ -z "${LD_PRELOAD+x}" ]; then
-    LD_PRELOAD=$(find /usr/lib -name libjemalloc.so.2 -print -quit)
-    export LD_PRELOAD
-fi
+# The runtime image has no shell. jemalloc is applied to the process we exec,
+# which is the same moment the old bash entrypoint exported LD_PRELOAD.
+unless ENV.key?("LD_PRELOAD")
+  lib = Dir["/usr/lib/*/libjemalloc.so.2"].first
+  ENV["LD_PRELOAD"] = lib if lib
+end
 
-# If running the rails server then create or migrate existing database
-if [ "${@: -2:1}" == "./bin/rails" ] && [ "${@: -1:1}" == "server" ]; then
-  ./bin/rails db:prepare
-  
-  ./bin/rails solid_queue:start &
-fi
+if ARGV[-2] == "./bin/rails" && ARGV[-1] == "server"
+  system("./bin/rails", "db:prepare") || abort("db:prepare failed")
+  spawn("./bin/rails", "solid_queue:start")
+end
 
-exec "${@}"
+exec(*ARGV)

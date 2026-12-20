@@ -89,10 +89,11 @@ gem "groupdate", "~> 6.6"
 
 gem "ruby-openai", "~> 8.1"
 
-gem "ferrum_pdf", "~> 0.3.0"
+gem "ferrum_pdf", "~> 3.2"
 
 gem "streamio-ffmpeg", "~> 3.0"
 
-gem "image_processing", "~> 1.14"
+gem "image_processing", "~> 2.3"
+gem "ruby-vips"
 
 gem "aws-sdk-s3", require: false
