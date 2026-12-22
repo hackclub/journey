@@ -1,8 +1,8 @@
 module Api
   module V1
-    class CommentsController < ApplicationController
+    class CommentsController < AuthenticatedController
       def index
-        @comments = Comment.all.map do |comment|
+        @comments = Comment.joins(update_record: :project).map do |comment|
           {
             text: comment.text,
             update_id: comment.update_id,
@@ -14,7 +14,7 @@ module Api
       end
 
       def show
-        @comment = Comment.find(params[:id])
+        @comment = Comment.joins(update_record: :project).find(params[:id])
         render json: {
           text: @comment.text,
           update_id: @comment.update_id,

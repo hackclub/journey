@@ -1,6 +1,6 @@
 module Api
   module V1
-    class ProjectsController < ApplicationController
+    class ProjectsController < AuthenticatedController
       def index
         @projects = Project.all.map do |project|
           {

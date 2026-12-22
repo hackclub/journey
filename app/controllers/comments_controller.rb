@@ -15,7 +15,7 @@ class CommentsController < ApplicationController
   end
 
   def destroy
-    @comment = @update.comments.find(params[:id])
+    @comment = @update.comments.where(user: current_user).find(params[:id])
 
     if @comment.destroy
       redirect_to @update.project, notice: "Comment deleted successfully!"
@@ -27,7 +27,7 @@ class CommentsController < ApplicationController
   private
 
   def set_update
-    @update = Update.find(params[:update_id])
+    @update = Update.joins(:project).find(params[:update_id])
   end
 
   def comment_params

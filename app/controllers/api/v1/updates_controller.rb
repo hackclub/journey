@@ -1,8 +1,8 @@
 module Api
   module V1
-    class UpdatesController < ApplicationController
+    class UpdatesController < AuthenticatedController
       def index
-        @updates = Update.all.map do |update|
+        @updates = Update.joins(:project).map do |update|
           {
             text: update.text,
             id: update.id,
@@ -17,7 +17,7 @@ module Api
       end
 
       def show
-        @update = Update.find(params[:id])
+        @update = Update.joins(:project).find(params[:id])
         render json: {
           text: @update.text,
           id: @update.id,
